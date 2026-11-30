@@ -90,8 +90,13 @@ class Archive_Content_Test extends WP_UnitTestCase {
 		foreach ( array( $this->page_id, $this->page_id_2 ) as $page_id ) {
 			$states = $edit->_display_assigned_term( array( 'draft' => 'Draft' ), get_post( $page_id ) );
 			$this->assertContains( 'Assigned Categories: Archive category', $states );
+			$this->assertSame(
+				array( 'Assigned Categories: Archive category' ),
+				$edit->_display_assigned_term( array(), get_post( $page_id ) )
+			);
 		}
 
+		wp_update_post( array( 'ID' => $this->page_id, 'post_status' => 'publish' ) );
 		$this->assertSame( array(), $edit->_display_assigned_term( array(), get_post( $this->page_id ) ) );
 	}
 

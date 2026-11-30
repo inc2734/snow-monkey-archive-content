@@ -29,7 +29,7 @@ class Edit {
 	 * @return array
 	 */
 	public function _display_assigned_term( $post_states, $post ) {
-		if ( ! $this->_is_draft_page( $post, $post_states ) ) {
+		if ( ! $this->_is_draft_page( $post ) ) {
 			return $post_states;
 		}
 
@@ -58,7 +58,7 @@ class Edit {
 	 * @return array
 	 */
 	public function _display_assigned_custom_post_type( $post_states, $post ) {
-		if ( ! $this->_is_draft_page( $post, $post_states ) ) {
+		if ( ! $this->_is_draft_page( $post ) ) {
 			return $post_states;
 		}
 
@@ -84,7 +84,7 @@ class Edit {
 	 * @return array
 	 */
 	public function _display_assigned_user( $post_states, $post ) {
-		if ( ! $this->_is_draft_page( $post, $post_states ) ) {
+		if ( ! $this->_is_draft_page( $post ) ) {
 			return $post_states;
 		}
 
@@ -110,7 +110,7 @@ class Edit {
 	 * @return array
 	 */
 	public function _display_assigned_home( $post_states, $post ) {
-		if ( ! $this->_is_draft_page( $post, $post_states ) ) {
+		if ( ! $this->_is_draft_page( $post ) ) {
 			return $post_states;
 		}
 
@@ -127,10 +127,10 @@ class Edit {
 	/**
 	 * Return true if the page is draft.
 	 *
-	 * @param WP_Post $post        The current post object.
-	 * @param array   $post_states An array of post display states.
+	 * @param WP_Post $post The current post object.
+	 * @return bool
 	 */
-	protected function _is_draft_page( $post, $post_states ) {
-		return 'page' === $post->post_type && array_key_exists( 'draft', $post_states );
+	protected function _is_draft_page( $post ) {
+		return 'page' === $post->post_type && 'draft' === $post->post_status;
 	}
 }
