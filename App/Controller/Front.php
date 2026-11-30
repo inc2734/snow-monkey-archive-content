@@ -279,24 +279,26 @@ class Front {
 	 * @param WP_Admin_Bar $wp_adminbar WP_Admin_Bar object.
 	 */
 	public function _admin_bar_menu( $wp_adminbar ) {
-		$page_id = $this->_get_assigned_page_id();
-		if ( $page_id ) {
+		$page_id   = $this->_get_assigned_page_id();
+		$edit_link = $page_id ? get_edit_post_link( $page_id, 'url' ) : null;
+		if ( $edit_link ) {
 			$wp_adminbar->add_node(
 				array(
 					'id'    => 'snow-monkey-archive-content-edit-page',
 					'title' => __( 'Edit the page used as content', 'snow-monkey-archive-content' ),
-					'href'  => get_edit_post_link( $page_id, 'url' ),
+					'href'  => $edit_link,
 				)
 			);
 		}
 
-		$page_id_2 = $this->_get_assigned_page_id_2();
-		if ( $page_id_2 ) {
+		$page_id_2   = $this->_get_assigned_page_id_2();
+		$edit_link_2 = $page_id_2 ? get_edit_post_link( $page_id_2, 'url' ) : null;
+		if ( $edit_link_2 ) {
 			$wp_adminbar->add_node(
 				array(
 					'id'    => 'snow-monkey-archive-content-edit-page-2',
 					'title' => __( 'Edit the page used as content', 'snow-monkey-archive-content' ) . '2',
-					'href'  => get_edit_post_link( $page_id_2, 'url' ),
+					'href'  => $edit_link_2,
 				)
 			);
 		}
