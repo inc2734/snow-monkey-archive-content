@@ -97,12 +97,15 @@ class Front {
 			return $html;
 		}
 
-		return preg_replace(
+		$title = get_the_title( $page_id );
+		return preg_replace_callback(
 			array(
 				'|(<h1 class="c-entry__title">).*?(</h1>)|ms',
 				'|(<h1 class="c-page-header__title">).*?(</h1>)|ms',
 			),
-			'$1' . get_the_title( $page_id ) . '$2',
+			static function ( $matches ) use ( $title ) {
+				return $matches[1] . $title . $matches[2];
+			},
 			$html
 		);
 	}

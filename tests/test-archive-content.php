@@ -67,6 +67,12 @@ class Archive_Content_Test extends WP_UnitTestCase {
 			'<h1 class="c-entry__title">Assigned archive title</h1>',
 			$front->_replace_page_title( $html )
 		);
+
+		wp_update_post( array( 'ID' => $this->page_id, 'post_title' => 'Price: $1 to $20' ) );
+		$this->assertSame(
+			'<h1 class="c-entry__title">Price: $1 to $20</h1>',
+			$front->_replace_page_title( $html )
+		);
 	}
 
 	public function test_published_page_is_not_rendered_as_archive_content() {
