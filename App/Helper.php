@@ -243,9 +243,15 @@ class Helper {
 	 * Return true when posts page assigned.
 	 *
 	 * @param int $page_id The post Id.
-	 * @return null|object
+	 * @return bool
 	 */
 	public static function is_home_assigned( $page_id ) {
-		return (int) get_theme_mod( static::get_home_meta_name( 'page-id' ) ) === (int) $page_id;
+		$page_id = (int) $page_id;
+		if ( 0 >= $page_id ) {
+			return false;
+		}
+
+		return (int) get_theme_mod( static::get_home_meta_name( 'page-id' ) ) === $page_id
+			|| (int) get_theme_mod( static::get_home_meta_name( 'page-id-2' ) ) === $page_id;
 	}
 }

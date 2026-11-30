@@ -94,4 +94,15 @@ class Archive_Content_Test extends WP_UnitTestCase {
 
 		$this->assertSame( array(), $edit->_display_assigned_term( array(), get_post( $this->page_id ) ) );
 	}
+
+	public function test_page_list_displays_assigned_posts_page_for_both_slots() {
+		set_theme_mod( Helper::get_home_meta_name( 'page-id' ), $this->page_id );
+		set_theme_mod( Helper::get_home_meta_name( 'page-id-2' ), $this->page_id_2 );
+
+		$edit = new Edit();
+		foreach ( array( $this->page_id, $this->page_id_2 ) as $page_id ) {
+			$states = $edit->_display_assigned_home( array( 'draft' => 'Draft' ), get_post( $page_id ) );
+			$this->assertContains( 'Assigned posts page', $states );
+		}
+	}
 }
